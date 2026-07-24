@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jogo da Velha
 
-## Getting Started
+Projeto desenvolvido com Next.js, React, TypeScript e TailwindCSS com o objetivo de praticar gerenciamento de estado, renderização condicional e implementação de regras de jogo utilizando conceitos fundamentais do React.
 
-First, run the development server:
+## Descrição
+
+Este projeto consiste em um jogo da velha para dois jogadores, onde cada participante realiza suas jogadas alternadamente até que um deles complete uma combinação vencedora ou a partida termine em empate.
+
+Toda a lógica do jogo foi construída utilizando estados do React, permitindo controlar as jogadas, identificar o vencedor, destacar as casas vencedoras e reiniciar automaticamente a partida ao seu término.
+
+## Tecnologias Utilizadas
+
+- Next.js
+- React
+- TypeScript
+- TailwindCSS
+- Tabler Icons
+- HTML
+- CSS
+
+## Funcionalidades
+
+- Tabuleiro 3x3 totalmente interativo.
+- Alternância automática entre os jogadores.
+- Impedimento de jogadas em casas já ocupadas.
+- Verificação automática de vitória.
+- Identificação de empate.
+- Destaque visual das casas vencedoras.
+- Reinício automático após vitória ou empate.
+- Exibição dos símbolos X e O utilizando ícones.
+
+## Estrutura do Projeto
+
+Estrutura baseada nos arquivos informados:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+.
+├── app
+│   └── page.tsx
+└── components
+    └── Main.tsx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### `page.tsx`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Responsável por renderizar o título da aplicação e o componente principal do jogo.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### `Main.tsx`
 
-## Learn More
+Responsável por toda a lógica da aplicação, incluindo:
 
-To learn more about Next.js, take a look at the following resources:
+- Controle do estado do tabuleiro.
+- Controle do jogador da vez.
+- Verificação das combinações vencedoras.
+- Destaque das casas vencedoras.
+- Reinício da partida.
+- Renderização dinâmica do tabuleiro.
+- Exibição dos símbolos de cada jogador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Lógica do Jogo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+As combinações vencedoras são armazenadas em um array contendo todas as possibilidades de vitória.
 
-## Deploy on Vercel
+```ts
+const winningCombinations = [
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
+];
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sempre que o estado do tabuleiro é atualizado, um `useEffect` verifica se alguma dessas combinações foi alcançada por um dos jogadores.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Caso exista um vencedor:
+
+- As casas da combinação são destacadas.
+- Uma mensagem informa o vencedor.
+- O tabuleiro é reiniciado.
+
+Se todas as casas forem preenchidas sem vencedor, a partida termina em empate.
+
+## Boas Práticas Aplicadas
+
+- Componentização da interface.
+- Uso da diretiva `"use client"` para permitir interatividade.
+- Tipagem com TypeScript.
+- Organização das regras do jogo em uma constante separada.
+- Atualização imutável do estado do tabuleiro.
+- Renderização dinâmica utilizando `map`.
+- Renderização condicional dos ícones.
+- Separação entre estado do jogo e estado das células vencedoras.
+- Utilização do `useEffect` para monitorar alterações do tabuleiro.
+- Feedback visual para o usuário destacando a combinação vencedora.
+- Interface construída utilizando TailwindCSS.
+- Utilização de componentes da biblioteca Tabler Icons.
+
+## Aprendizados
+
+Durante o desenvolvimento deste projeto foram praticados conceitos importantes como:
+
+- Manipulação de arrays no React.
+- Gerenciamento de múltiplos estados.
+- Implementação de regras de negócio utilizando TypeScript.
+- Uso do `useEffect` para responder a mudanças de estado.
+- Renderização condicional de componentes.
+- Atualização imutável de dados.
+- Organização da lógica de uma aplicação interativa.
+- Construção de interfaces responsivas utilizando TailwindCSS.
+- Desenvolvimento de algoritmos para verificação de vitória.
+
+## Autor
+
+Desenvolvido por Felipe de Lima Passarelli.
